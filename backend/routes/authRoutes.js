@@ -207,7 +207,7 @@ router.post("/login", (req,res) => {
                 email:user.email
             },
 
-            "secretkey",
+            process.env.JWT_SECRET,
 
             {
                 expiresIn:"7d"

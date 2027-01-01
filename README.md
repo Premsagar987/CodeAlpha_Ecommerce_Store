@@ -1,164 +1,90 @@
-# CodeAlpha_Ecommerce_Store
-# ShopEasy E-commerce Website
+# ShopEasy — E-commerce Application
 
-This is my first full stack E-Commerce website project made using HTML, CSS, JavaScript, Node.js, Express.js, and MySQL.
-I created this project to practice frontend and backend development and understand how real e-commerce websites work. This project helped me improve my understanding of APIs, database connection, authentication system, and responsive web design.
-The website includes user authentication, product section, shopping cart system, checkout page, and backend API connection with MySQL database.
+A full-stack learning project exploring storefront design, REST APIs, user authentication, cart operations and order management with Node.js and MySQL.
 
-# Features
+## Project highlights
 
-- User Registration
-- User Login
-- Product Display
-- Product Details Page
-- Add To Cart
-- Cart Quantity Update
-- Remove Cart Items
-- Checkout System
-- Order Summary
-- Responsive Design
-- Dark Mode
-- Product Filter
-- Hero Slider
+- Responsive storefront, product and checkout pages
+- User registration and sign-in using bcrypt and JSON Web Tokens
+- Client-side cart interactions and backend cart endpoints
+- Product listing and order management APIs
+- Express routes, controllers and MySQL database access
 
-# Technologies Used
+> Development demo. Some storefront/cart interactions still use local storage; not every workflow is fully integrated with the server.
 
-## Frontend
-- HTML
-- CSS
-- JavaScript
+## Architecture
 
-## Backend
-- Node.js
-- Express.js
-- MySQL
-
-## Packages Used
-- express
-- mysql2
-- cors
-- dotenv
-- bcryptjs
-- jsonwebtoken
-
-# Project Folder Structure
-backend/
-│
-├── config/
-├── controllers/
-├── middleware/
-├── models/
-├── routes/
-├── uploads/
-├── utils/
-├── .env
-├── server.js
-
-frontend/
-│
-├── css/
-├── js/
-├── images/
-├── index.html
-├── product.html
-├── cart.html
-├── checkout.html
-├── login.html
-├── register.html
+```mermaid
+flowchart LR
+    A[HTML/CSS/JavaScript storefront] --> B[Express REST API]
+    B --> C[Routes & Controllers]
+    C --> D[(MySQL)]
+    B --> E[Bcrypt & JWT]
 ```
 
-## How To Run The Project
+| Layer | Technology |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express |
+| Database | MySQL, mysql2 |
+| Authentication primitives | bcryptjs, jsonwebtoken |
 
-# Step 1
+## Local setup
 
-Install all packages
+1. Install Node.js and MySQL.
+2. Import [backend/database/schema.sql](backend/database/schema.sql) in your local MySQL server.
+3. Open the backend folder and configure the environment:
 
-```bash
-npm install
+```powershell
+cd backend
+npm ci
+Copy-Item .env.example .env
 ```
 
-### Step 2
-Create `.env` file inside backend folder
+Edit `.env` with your local database connection and a unique, long random JWT secret. Do not commit this file.
 
-```env
-PORT=5000
-
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=yourpassword
-DB_NAME=ecommerce_db
-
-JWT_SECRET=secretkey
-```
-# Step 3
-
-Start the server
-
-```bash
-nodemon server.js
-```
-or
-
-```bash
-node server.js
+```powershell
+npm start
 ```
 
-## API Routes
+In a separate terminal from the repository root:
 
-### Authentication
-
-```bash
-/api/auth/register
-/api/auth/login
+```powershell
+cd frontend
+python -m http.server 5500
 ```
 
-### Products
+Open `http://localhost:5500`. The API is served on `http://localhost:5000` by default.
 
-```bash
-/ api/products
-```
+## API reference
 
-### Cart
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | /api/auth/register | Register a user |
+| POST | /api/auth/login | Sign in and receive a token |
+| GET | /api/products | List products |
+| POST | /api/cart/add | Add an item |
+| GET | /api/cart/:user_id | Fetch cart items |
+| PUT | /api/cart/update/:id | Update quantity |
+| DELETE | /api/cart/remove/:id | Remove item |
+| POST | /api/orders/place | Create an order |
+| GET | /api/orders/user/:user_id | List user orders |
+| GET | /api/orders/:id | Fetch an order |
+| DELETE | /api/orders/delete/:id | Delete an order |
 
-```bash
-/ api/cart
-```
+## Repository structure
 
-### Orders
+- `frontend/` — storefront and browser interaction code
+- `backend/controllers/` — request handlers
+- `backend/routes/` — API route definitions
+- `backend/models/` — database access helpers
+- `backend/config/` — connection setup
+- `backend/database/` — development schema
 
-```bash
-/ api/orders
-```
+## Limitations and roadmap
 
-## What I Learned From This Project
-
-While building this project, I learned:
-
-- frontend and backend connection
-- API creation using Express.js
-- MySQL database connection
-- user authentication system
-- cart management system
-- responsive website design
-- Express routing
-- project folder structure
-- using local storage
-- backend debugging
-
-This project helped me understand how a complete e-commerce website works from frontend to backend.
-
-# Future Improvements
-
-In future, I plan to add:
-
-- online payment gateway
-- admin dashboard
-- product image upload
-- order tracking
-- search functionality
-- wishlist system
+This is not a production store. Authorization middleware exists but must be applied and tested across protected routes; cart and order endpoints currently accept user IDs from requests. Server-side price calculation, robust input validation, order line items, automated tests, and payment integration are future work. Use only sample data.
 
 ## Author
-Prem Sagar Thakur
 
-
+Prem Sagar Thakur · [GitHub](https://github.com/Premsagar987)

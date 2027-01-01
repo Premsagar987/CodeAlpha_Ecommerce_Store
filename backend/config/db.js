@@ -11,13 +11,13 @@ const mysql = require("mysql2");
 
 const db = mysql.createConnection({
 
-    host:"localhost",
+    host: process.env.DB_HOST || "localhost",
 
-    user:"root",
+    user: process.env.DB_USER || "root",
 
-    password:"123abcPrem@",
+    password: process.env.DB_PASSWORD || "",
 
-    database:"ecommerce_db"
+    database: process.env.DB_NAME || "ecommerce_db"
 
 });
 
