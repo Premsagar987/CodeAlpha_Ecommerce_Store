@@ -30,7 +30,7 @@ const authMiddleware = (req,res,next) => {
         // Verify Token
         const verified = jwt.verify(
             token,
-            "secretkey"
+            process.env.JWT_SECRET
         );
 
         // Save User Data
