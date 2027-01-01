@@ -8,6 +8,11 @@ const path = require("path");
 
 require("dotenv").config();
 
+if (!process.env.JWT_SECRET) {
+    console.error("Set JWT_SECRET in the backend environment before starting.");
+    process.exit(1);
+}
+
 // ====================================
 // DATABASE CONNECTION
 // ====================================
