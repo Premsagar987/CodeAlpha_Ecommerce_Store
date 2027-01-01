@@ -1,0 +1,19 @@
+name: Backend syntax checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Check backend JavaScript syntax
+        run: find backend -type f -name "*.js" -not -path "*/node_modules/*" -print0 | xargs -0 -r -n1 node --check
